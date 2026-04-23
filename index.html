@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DreamHomes — Find Your Perfect Property</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ══ NAVIGATION ══ -->
+  <header class="navbar" id="navbar">
+    <div class="nav-inner">
+      <a href="#" class="logo">
+        <span class="logo-icon"><i class="fa-solid fa-house-chimney"></i></span>
+        Dream<strong>Homes</strong>
+      </a>
+      <nav class="nav-links" id="navLinks">
+        <a href="#home">Home</a>
+        <a href="#properties">Properties</a>
+        <a href="#featured">Featured</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+          <i class="fa-solid fa-moon" id="themeIcon"></i>
+        </button>
+        <button class="nav-cta">List Property</button>
+        <button class="hamburger" id="hamburger" aria-label="Open menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="#home" class="mob-link">Home</a>
+      <a href="#properties" class="mob-link">Properties</a>
+      <a href="#featured" class="mob-link">Featured</a>
+      <a href="#about" class="mob-link">About</a>
+      <a href="#contact" class="mob-link">Contact</a>
+    </div>
+  </header>
+
+  <!-- ══ HERO ══ -->
+  <section class="hero" id="home">
+    <div class="hero-bg">
+      <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1600&q=80" alt="Luxury home" loading="lazy" />
+      <div class="hero-overlay"></div>
+    </div>
+    <div class="hero-content">
+      <p class="hero-eyebrow">Welcome to DreamHomes</p>
+      <h1 class="hero-title">Find Your<br /><em>Dream Home</em></h1>
+      <p class="hero-sub">Curated properties. Exceptional living. Your perfect match is waiting.</p>
+      <div class="search-box">
+        <div class="search-field">
+          <label><i class="fa-solid fa-location-dot"></i> Location</label>
+          <select id="searchLocation">
+            <option value="">Any Location</option>
+            <option value="california ">California</option>
+            <option value="new york">New York</option>
+            <option value="miami">Miami</option>
+            <option value="texas">Texas</option>
+            <option value="colorado">Colorado</option>
+          </select>
+        </div>
+        <div class="search-divider"></div>
+        <div class="search-field">
+          <label><i class="fa-solid fa-building"></i> Type</label>
+          <select id="searchType">
+            <option value="">Any Type</option>
+            <option value="house">House</option>
+            <option value="apartment">Apartment</option>
+            <option value="villa">Villa</option>
+            <option value="condo">Condo</option>
+          </select>
+        </div>
+        <div class="search-divider"></div>
+        <div class="search-field">
+          <label><i class="fa-solid fa-tag"></i> Max Price</label>
+          <select id="searchPrice">
+            <option value="">Any Price</option>
+            <option value="500000">Up to $500K</option>
+            <option value="1000000">Up to $1M</option>
+            <option value="2000000">Up to $2M</option>
+            <option value="5000000">Up to $5M</option>
+          </select>
+        </div>
+        <button class="search-btn" id="searchBtn">
+          <i class="fa-solid fa-magnifying-glass"></i> Search
+        </button>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><strong>2,400+</strong><span>Properties</span></div>
+      <div class="stat-sep"></div>
+      <div class="stat"><strong>1,800+</strong><span>Happy Clients</span></div>
+      <div class="stat-sep"></div>
+      <div class="stat"><strong>18</strong><span>Years Experience</span></div>
+      <div class="stat-sep"></div>
+      <div class="stat"><strong>42</strong><span>Cities</span></div>
+    </div>
+  </section>
+
+  <!-- ══ PROPERTY LISTINGS ══ -->
+  <section class="section" id="properties">
+    <div class="container">
+      <div class="section-header">
+        <p class="section-eyebrow">Browse Listings</p>
+        <h2 class="section-title">Available Properties</h2>
+        <p class="section-sub">Hand-picked homes across the nation's most desirable locations.</p>
+      </div>
+      <div class="filter-chips" id="filterChips">
+        <button class="chip active" data-filter="all">All</button>
+        <button class="chip" data-filter="house">House</button>
+        <button class="chip" data-filter="apartment">Apartment</button>
+        <button class="chip" data-filter="villa">Villa</button>
+        <button class="chip" data-filter="condo">Condo</button>
+      </div>
+      <p class="no-results" id="noResults" style="display:none;">
+        No properties match your search. <a href="#" id="resetFilters">Reset filters</a>
+      </p>
+      <div class="property-grid" id="propertyGrid"></div>
+    </div>
+  </section>
+
+  <!-- ══ FEATURED CAROUSEL ══ -->
+  <section class="section section-dark" id="featured">
+    <div class="container">
+      <div class="section-header light">
+        <p class="section-eyebrow">Premium Selection</p>
+        <h2 class="section-title">Featured Properties</h2>
+        <p class="section-sub">Our most exclusive and sought-after listings.</p>
+      </div>
+      <div class="carousel-wrapper">
+        <button class="car-arrow car-prev" id="carPrev" aria-label="Previous">
+          <i class="fa-solid fa-chevron-left"></i>
+        </button>
+        <div class="carousel-track-wrap">
+          <div class="carousel-track" id="carouselTrack"></div>
+        </div>
+        <button class="car-arrow car-next" id="carNext" aria-label="Next">
+          <i class="fa-solid fa-chevron-right"></i>
+        </button>
+      </div>
+      <div class="carousel-dots" id="carDots"></div>
+    </div>
+  </section>
+
+  <!-- ══ ABOUT ══ -->
+  <section class="section about-section" id="about">
+    <div class="container about-grid">
+      <div class="about-img-wrap">
+        <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=800&q=80" alt="Real estate team" loading="lazy" class="about-img" />
+        <div class="about-badge"><strong>18</strong><span>Years of<br/>Excellence</span></div>
+      </div>
+      <div class="about-text">
+        <p class="section-eyebrow">Who We Are</p>
+        <h2 class="section-title">Your Trusted Real<br/>Estate Partner</h2>
+        <p class="about-desc">DreamHomes is a premier real estate agency dedicated to connecting people with the homes they've always envisioned. With over 18 years of market expertise, our team of certified professionals provides end-to-end support — from discovery through closing.</p>
+        <p class="about-desc">We believe every client deserves personalized service, transparent communication, and access to the finest properties on the market.</p>
+        <div class="trust-grid">
+          <div class="trust-item">
+            <i class="fa-solid fa-award"></i>
+            <strong>Award-Winning</strong>
+            <span>Top Agency 2024</span>
+          </div>
+          <div class="trust-item">
+            <i class="fa-solid fa-handshake"></i>
+            <strong>1,800+ Deals</strong>
+            <span>Closed Successfully</span>
+          </div>
+          <div class="trust-item">
+            <i class="fa-solid fa-star"></i>
+            <strong>4.9 / 5</strong>
+            <span>Client Rating</span>
+          </div>
+          <div class="trust-item">
+            <i class="fa-solid fa-map-location-dot"></i>
+            <strong>42 Cities</strong>
+            <span>Nationwide Coverage</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ CONTACT ══ -->
+  <section class="section contact-section" id="contact">
+    <div class="container contact-grid">
+      <div class="contact-info">
+        <p class="section-eyebrow">Get In Touch</p>
+        <h2 class="section-title">Let's Find Your<br/>Perfect Home</h2>
+        <p class="contact-desc">Whether you're buying, selling, or just exploring — our team responds within 24 hours.</p>
+        <div class="contact-details">
+          <div class="contact-item"><i class="fa-solid fa-phone"></i><span>+1 (800) 555-DREAM</span></div>
+          <div class="contact-item"><i class="fa-solid fa-envelope"></i><span>hello@dreamhomes.com</span></div>
+          <div class="contact-item"><i class="fa-solid fa-location-dot"></i><span>123 Prestige Ave, Beverly Hills, CA 90210</span></div>
+        </div>
+      </div>
+      <form class="contact-form" id="contactForm" novalidate>
+        <div class="form-group">
+          <label for="cName">Full Name</label>
+          <input type="text" id="cName" placeholder="Enter Your Full Name" />
+          <span class="field-err" id="errName"></span>
+        </div>
+        <div class="form-group">
+          <label for="cEmail">Email Address</label>
+          <input type="email" id="cEmail" placeholder="Enter Email" />
+          <span class="field-err" id="errEmail"></span>
+        </div>
+        <div class="form-group">
+          <label for="cPhone">Phone (optional)</label>
+          <input type="tel" id="cPhone" placeholder="Contact Number" />
+        </div>
+        <div class="form-group">
+          <label for="cMessage">Message</label>
+          <textarea id="cMessage" rows="4" placeholder="Tell us what you're looking for…"></textarea>
+          <span class="field-err" id="errMsg"></span>
+        </div>
+        <button type="submit" class="submit-btn">
+          Send Message <i class="fa-solid fa-paper-plane"></i>
+        </button>
+        <p class="form-success" id="formSuccess"></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- ══ FOOTER ══ -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <div class="footer-logo"><i class="fa-solid fa-house-chimney"></i> Dream<strong>Homes</strong></div>
+        <p>Connecting people with exceptional properties since 2006. Your dream home is one search away.</p>
+        <div class="social-links">
+          <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" aria-label="Twitter/X"><i class="fa-brands fa-x-twitter"></i></a>
+          <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <a href="#home">Home</a>
+        <a href="#properties">Properties</a>
+        <a href="#featured">Featured</a>
+        <a href="#about">About Us</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div class="footer-col">
+        <h4>Property Types</h4>
+        <a href="#">Houses</a>
+        <a href="#">Apartments</a>
+        <a href="#">Villas</a>
+        <a href="#">Condos</a>
+        <a href="#">Commercial</a>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <a href="tel:+18005553732">+1 (800) 555-DREAM</a>
+        <a href="mailto:hello@dreamhomes.com">hello@dreamhomes.com</a>
+        <span>123 Prestige Ave</span>
+        <span>Beverly Hills, CA 90210</span>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2025 DreamHomes. All rights reserved.</p>
+      <div class="footer-bottom-links">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+        <a href="#">Sitemap</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Property detail modal -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal" id="modal">
+      <button class="modal-close" id="modalClose"><i class="fa-solid fa-xmark"></i></button>
+      <div class="modal-content" id="modalContent"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
